@@ -7,6 +7,35 @@ All notable changes are documented here, in the format of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions move by
 0.0.1 a release, in lockstep with the rest of the passmcp family.
 
+## [0.0.11]
+
+In lockstep with passmcp 0.0.11. The census still runs passmcp v0.0.10,
+the release the Makefile pins, so the method is unchanged; no census
+edition is published in this release.
+
+### Added
+
+- **ClusterFuzzLite fuzzes every pull request.** `FuzzListing` (the
+  registry page selection) and `FuzzSummarise` and `FuzzTail` (the
+  report reader) are built with libFuzzer and AddressSanitizer
+  (`.clusterfuzzlite/`) and fuzzed for five minutes per pull request
+  (`cflite_pr.yml`); before, `go test` only replayed their seeds. The
+  actions are pinned by commit and the OSS-Fuzz builder image by digest,
+  and `DEVELOPMENT.md` records them.
+
+### Changed
+
+- **The manual's build lock moves**: `pymdown-extensions` 13.1.2 (from
+  12.3), `certifi` 2026.11.20 (from 2026.10.23) and `mkdocs-material`
+  9.8.2 (from 9.8.0), raised in `docs/requirements.in`
+  ([#23](https://github.com/sebastienrousseau/passmcp-census/pull/23),
+  [#24](https://github.com/sebastienrousseau/passmcp-census/pull/24),
+  [#25](https://github.com/sebastienrousseau/passmcp-census/pull/25)).
+- **GitHub Actions updated**: `actions/setup-go` 7.1.0,
+  `github/codeql-action` 4.39.5, `DavidAnson/markdownlint-cli2-action`
+  25.1.0 and `ossf/scorecard-action` 2.6.0, pinned by commit
+  ([#27](https://github.com/sebastienrousseau/passmcp-census/pull/27)).
+
 ## [0.0.10] - 2026-11-13
 
 The census now runs passmcp v0.0.10; no census edition is published in

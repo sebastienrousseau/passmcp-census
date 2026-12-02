@@ -36,6 +36,14 @@ edition is published in this release.
   25.1.0 and `ossf/scorecard-action` 2.6.0, pinned by commit
   ([#27](https://github.com/sebastienrousseau/passmcp-census/pull/27)).
 
+### Security
+
+- **Go 1.26.11 is the minimum toolchain**, from 1.26.9. The `go`
+  directive moves so no build resolves a standard library affected by
+  GO-2026-6809 (`crypto/x509`, fixed in 1.26.10) or GO-2026-6859
+  (`net/http`, fixed in 1.26.11). govulncheck reported both as reachable
+  from this module under 1.26.9.
+
 ## [0.0.10] - 2026-11-13
 
 The census now runs passmcp v0.0.10; no census edition is published in

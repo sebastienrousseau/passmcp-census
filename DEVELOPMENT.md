@@ -25,6 +25,12 @@ The Go floor is raised only when a release needs a language feature or
 a standard-library security fix the census reaches, and the changelog
 says so.
 
+ClusterFuzzLite's `build_fuzzers` and `run_fuzzers` actions (pinned to
+the commit `v1` names) and the OSS-Fuzz `base-builder-go` image (pinned by
+digest) build and run the fuzz targets in `.clusterfuzzlite/`. They run in
+CI only and are never linked; the maintainer approved them on 2026-12-02 as
+the portfolio's fuzzing standard.
+
 ## Reproducing every CI gate
 
 | CI job | Local command |
@@ -36,6 +42,7 @@ says so.
 | Vulnerability Scan | `go run golang.org/x/vuln/cmd/govulncheck@latest ./...` |
 | Repository Checks | `make spdx-check name-guard readme-check versions reuse` |
 | Licence Headers | `make spdx-check` |
+| ClusterFuzzLite (pull requests: libFuzzer and AddressSanitizer) | not reproducible without the OSS-Fuzz image; `go test ./...` replays the seeds, and `go test -fuzz=FuzzListing ./internal/registry` (or `-fuzz=FuzzSummarise`, `-fuzz=FuzzTail` in `./internal/record`) fuzzes one target natively |
 | Markdown & Spelling | `make readme-check`, `markdownlint-cli2 '**/*.md'` and `codespell` |
 | Link Check | `lychee --offline --include-fragments '**/*.md'` |
 | DCO check | `git log --format=%B origin/main.. \| grep Signed-off-by` |

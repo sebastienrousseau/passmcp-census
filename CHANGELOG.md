@@ -7,7 +7,7 @@ All notable changes are documented here, in the format of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions move by
 0.0.1 a release, in lockstep with the rest of the passmcp family.
 
-## [0.0.11]
+## [0.0.11] - 2026-12-03
 
 In lockstep with passmcp 0.0.11. The census still runs passmcp v0.0.10,
 the release the Makefile pins, so the method is unchanged; no census
